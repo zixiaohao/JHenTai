@@ -73,7 +73,7 @@ class _EHRemoteFocusableState extends State<EHRemoteFocusable> {
             duration: const Duration(milliseconds: 80),
             decoration: _focused
                 ? BoxDecoration(
-                    border: Border.all(color: Theme.of(context).colorScheme.primary, width: 3),
+                    border: Border.all(color: Theme.of(context).colorScheme.primary, width: kTvBuild ? 5 : 3),
                     borderRadius: BorderRadius.circular(16),
                   )
                 : null,

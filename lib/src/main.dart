@@ -126,6 +126,14 @@ void main(List<String> args) async {
 
   installRemoteModeDetector();
 
+  if (kTvBuild) {
+    // TV screens are always landscape and viewed from 3m away.
+    await SystemChrome.setPreferredOrientations(const [
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+  }
+
   lifeCircleBeans = topologicalSort(lifeCircleBeans);
   for (JHLifeCircleBean bean in lifeCircleBeans) {
     await bean.initBean();
@@ -166,18 +174,26 @@ class MyApp extends StatelessWidget {
       navigatorObservers: [GetXRouterObserver(), FullScreenPageObserver()],
 
       /// Without the contrast scrim, navigation bar icons must follow the app theme to stay visible. Pages like the read page override it.
-      builder: (context, child) =>
-          AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle(
-              systemNavigationBarIconBrightness: Theme
-                  .of(context)
-                  .brightness == Brightness.dark ? Brightness.light : Brightness.dark,
-            ),
-            child: FocusTraversalGroup(
-              policy: ReadingOrderTraversalPolicy(),
-              child: AppManager(child: child!),
-            ),
+      builder: (context, child) {
+        Widget content = FocusTraversalGroup(
+          policy: ReadingOrderTraversalPolicy(),
+          child: AppManager(child: child!),
+        );
+        if (kTvBuild) {
+          content = MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.2)),
+            child: content,
+          );
+        }
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle(
+            systemNavigationBarIconBrightness: Theme
+                .of(context)
+                .brightness == Brightness.dark ? Brightness.light : Brightness.dark,
           ),
+          child: content,
+        );
+      },
 
       /// enable swipe back feature
       popGesture: preferenceSetting.enableSwipeBackGesture.isTrue,

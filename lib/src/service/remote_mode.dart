@@ -6,7 +6,11 @@ import 'package:flutter/widgets.dart';
 /// Flutter hides focus highlights while the app is in touch mode and the touch
 /// layouts contain no focusable widgets, so remote support is enabled the first
 /// time a direction / select key is observed.
-final ValueNotifier<bool> remoteMode = ValueNotifier<bool>(false);
+/// Set by the TV build (`--dart-define=TV_BUILD=true`): remote support is on
+/// from the first frame and the UI is scaled for a 10-foot screen.
+const bool kTvBuild = bool.fromEnvironment('TV_BUILD');
+
+final ValueNotifier<bool> remoteMode = ValueNotifier<bool>(kTvBuild);
 
 bool _installed = false;
 
@@ -26,6 +30,9 @@ final Set<LogicalKeyboardKey> _remoteKeys = <LogicalKeyboardKey>{
 void installRemoteModeDetector() {
   if (_installed) return;
   _installed = true;
+  if (kTvBuild) {
+    FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+  }
   HardwareKeyboard.instance.addHandler((KeyEvent event) {
     if (event is KeyDownEvent && !remoteMode.value && _remoteKeys.contains(event.logicalKey)) {
       remoteMode.value = true;
