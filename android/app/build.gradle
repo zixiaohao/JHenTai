@@ -46,7 +46,8 @@ android {
     }
 
     defaultConfig {
-        applicationId "top.jtmonster.jhentai"
+        // TV build installs alongside the phone app
+        applicationId "top.jtmonster.jhentai.tv"
         minSdkVersion 24
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
