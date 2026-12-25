@@ -18,6 +18,7 @@ import '../model/gallery_tag.dart';
 import 'eh_gallery_category_tag.dart';
 import 'eh_gallery_list_card_.dart';
 import 'eh_image.dart';
+import 'eh_remote_focusable.dart';
 
 class EHGalleryWaterFlowCard extends StatelessWidget {
   final Gallery gallery;
@@ -39,11 +40,14 @@ class EHGalleryWaterFlowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => handleTapCard(gallery),
-      onLongPressStart: handleLongPressCard == null ? null : (details) => handleLongPressCard!(gallery, details.globalPosition),
-      onSecondaryTapDown: handleSecondaryTapCard == null ? null : (details) => handleSecondaryTapCard!(gallery, details.globalPosition),
-      child: FadeIn(child: _buildCard(context)),
+    return EHRemoteFocusable(
+      onActivate: () => handleTapCard(gallery),
+      child: GestureDetector(
+        onTap: () => handleTapCard(gallery),
+        onLongPressStart: handleLongPressCard == null ? null : (details) => handleLongPressCard!(gallery, details.globalPosition),
+        onSecondaryTapDown: handleSecondaryTapCard == null ? null : (details) => handleSecondaryTapCard!(gallery, details.globalPosition),
+        child: FadeIn(child: _buildCard(context)),
+      ),
     );
   }
 

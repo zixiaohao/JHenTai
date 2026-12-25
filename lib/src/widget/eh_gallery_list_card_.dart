@@ -16,6 +16,7 @@ import 'package:waterfall_flow/waterfall_flow.dart';
 import '../consts/locale_consts.dart';
 import '../utils/date_util.dart';
 import 'eh_image.dart';
+import 'eh_remote_focusable.dart';
 import 'eh_tag.dart';
 import 'eh_gallery_category_tag.dart';
 import '../service/read_progress_service.dart';
@@ -45,16 +46,19 @@ class EHGalleryListCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => handleTapCard(gallery),
-      onLongPressStart: handleLongPressCard == null ? null : (details) => handleLongPressCard!(gallery, details.globalPosition),
-      onSecondaryTapDown: handleSecondaryTapCard == null ? null : (details) => handleSecondaryTapCard!(gallery, details.globalPosition),
-      child: FadeIn(
-        duration: const Duration(milliseconds: 100),
-        child: SizedBox(
-          height: withTags ? UIConfig.galleryCardHeight : UIConfig.galleryCardHeightWithoutTags,
-          child: listMode == ListMode.flat || listMode == ListMode.flatWithoutTags ? buildFlatGalleryCard(context) : buildRoundGalleryCard(context),
+    return EHRemoteFocusable(
+      onActivate: () => handleTapCard(gallery),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => handleTapCard(gallery),
+        onLongPressStart: handleLongPressCard == null ? null : (details) => handleLongPressCard!(gallery, details.globalPosition),
+        onSecondaryTapDown: handleSecondaryTapCard == null ? null : (details) => handleSecondaryTapCard!(gallery, details.globalPosition),
+        child: FadeIn(
+          duration: const Duration(milliseconds: 100),
+          child: SizedBox(
+            height: withTags ? UIConfig.galleryCardHeight : UIConfig.galleryCardHeightWithoutTags,
+            child: listMode == ListMode.flat || listMode == ListMode.flatWithoutTags ? buildFlatGalleryCard(context) : buildRoundGalleryCard(context),
+          ),
         ),
       ),
     );

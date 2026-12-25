@@ -4,6 +4,14 @@ import 'package:flutter/services.dart';
 /// Listen to keydown events and dispatch them via a handler map.
 /// Each entry in [keyHandlers] maps a [LogicalKeyboardKey] to a [VoidCallback].
 class EHKeyboardListener extends StatelessWidget {
+  /// Remote centre button (KEYCODE_DPAD_CENTER) arrives as [LogicalKeyboardKey.select],
+  /// gamepads use gameButtonA and some keyboards send numpadEnter.
+  static const Set<LogicalKeyboardKey> enterAliases = <LogicalKeyboardKey>{
+    LogicalKeyboardKey.select,
+    LogicalKeyboardKey.gameButtonA,
+    LogicalKeyboardKey.numpadEnter,
+  };
+
   final Widget child;
   final FocusNode? focusNode;
 
@@ -27,7 +35,8 @@ class EHKeyboardListener extends StatelessWidget {
           return KeyEventResult.ignored;
         }
 
-        final VoidCallback? handler = keyHandlers[event.logicalKey];
+        VoidCallback? handler = keyHandlers[event.logicalKey];
+        handler ??= enterAliases.contains(event.logicalKey) ? keyHandlers[LogicalKeyboardKey.enter] : null;
         if (handler != null) {
           handler();
           return KeyEventResult.handled;

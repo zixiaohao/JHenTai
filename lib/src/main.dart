@@ -28,6 +28,7 @@ import 'package:jhentai/src/service/log.dart';
 import 'package:jhentai/src/service/path_service.dart';
 import 'package:jhentai/src/service/quick_search_service.dart';
 import 'package:jhentai/src/service/read_progress_service.dart';
+import 'package:jhentai/src/service/remote_mode.dart';
 import 'package:jhentai/src/service/schedule_service.dart';
 import 'package:jhentai/src/service/search_history_service.dart';
 import 'package:jhentai/src/service/storage_service.dart';
@@ -123,6 +124,8 @@ void main(List<String> args) async {
     statusBarColor: Colors.transparent,
   ));
 
+  installRemoteModeDetector();
+
   lifeCircleBeans = topologicalSort(lifeCircleBeans);
   for (JHLifeCircleBean bean in lifeCircleBeans) {
     await bean.initBean();
@@ -170,7 +173,10 @@ class MyApp extends StatelessWidget {
                   .of(context)
                   .brightness == Brightness.dark ? Brightness.light : Brightness.dark,
             ),
-            child: AppManager(child: child!),
+            child: FocusTraversalGroup(
+              policy: ReadingOrderTraversalPolicy(),
+              child: AppManager(child: child!),
+            ),
           ),
 
       /// enable swipe back feature

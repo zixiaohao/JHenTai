@@ -114,12 +114,12 @@ class ReadActionBinding {
 
 class KeyboardShortcutSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCircleBean {
   static final Map<ReadAction, List<ReadActionBinding?>> _defaults = {
-    ReadAction.toNext: [ReadActionBinding.keyboard(LogicalKeyboardKey.pageDown.keyId), null],
-    ReadAction.toPrev: [ReadActionBinding.keyboard(LogicalKeyboardKey.pageUp.keyId), null],
+    ReadAction.toNext: [ReadActionBinding.keyboard(LogicalKeyboardKey.pageDown.keyId), ReadActionBinding.keyboard(LogicalKeyboardKey.arrowDown.keyId)],
+    ReadAction.toPrev: [ReadActionBinding.keyboard(LogicalKeyboardKey.pageUp.keyId), ReadActionBinding.keyboard(LogicalKeyboardKey.arrowUp.keyId)],
     ReadAction.toLeft: [ReadActionBinding.keyboard(LogicalKeyboardKey.arrowLeft.keyId), null],
     ReadAction.toRight: [ReadActionBinding.keyboard(LogicalKeyboardKey.arrowRight.keyId), null],
     ReadAction.back: [ReadActionBinding.keyboard(LogicalKeyboardKey.escape.keyId), null],
-    ReadAction.toggleMenu: [ReadActionBinding.keyboard(LogicalKeyboardKey.space.keyId), null],
+    ReadAction.toggleMenu: [ReadActionBinding.keyboard(LogicalKeyboardKey.space.keyId), ReadActionBinding.keyboard(LogicalKeyboardKey.select.keyId)],
     ReadAction.toggleFirstPageAlone: [ReadActionBinding.keyboard(LogicalKeyboardKey.keyM.keyId), null],
     ReadAction.toggleFullScreen: [ReadActionBinding.keyboard(LogicalKeyboardKey.f11.keyId), null],
   };

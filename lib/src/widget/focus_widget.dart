@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:jhentai/src/service/remote_mode.dart';
 import 'package:jhentai/src/setting/style_setting.dart';
 
 import '../model/jh_layout.dart';
@@ -32,12 +33,32 @@ class FocusWidget extends StatefulWidget {
 class _FocusWidgetState extends State<FocusWidget> {
   bool isFocused = false;
 
+  bool get _isEnterKey(LogicalKeyboardKey key) =>
+      key == LogicalKeyboardKey.enter ||
+      key == LogicalKeyboardKey.numpadEnter ||
+      key == LogicalKeyboardKey.select ||
+      key == LogicalKeyboardKey.gameButtonA;
+
   @override
   Widget build(BuildContext context) {
-    if (!widget.enableFocus || styleSetting.actualLayout != LayoutMode.desktop) {
+    if (!widget.enableFocus) {
       return widget.child;
     }
 
+    return ValueListenableBuilder<bool>(
+      valueListenable: remoteMode,
+      builder: (context, remote, _) {
+        // Desktop layout already relies on focus; touch layouts only turn it on
+        // after the first remote key press so touch behaviour stays unchanged.
+        if (!remote && styleSetting.actualLayout != LayoutMode.desktop) {
+          return widget.child;
+        }
+        return _buildFocusable();
+      },
+    );
+  }
+
+  Widget _buildFocusable() {
     return Focus(
       onFocusChange: (v) => setState(() => isFocused = v),
       onKeyEvent: (_, KeyEvent event) {
@@ -45,7 +66,7 @@ class _FocusWidgetState extends State<FocusWidget> {
           return KeyEventResult.ignored;
         }
 
-        if (event.logicalKey == LogicalKeyboardKey.enter && widget.handleTapEnter != null) {
+        if (_isEnterKey(event.logicalKey) && widget.handleTapEnter != null) {
           widget.handleTapEnter?.call();
           return KeyEventResult.handled;
         }
