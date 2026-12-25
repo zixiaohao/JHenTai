@@ -1,5 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 /// Whether a TV remote / gamepad D-pad has been used in this session.
 ///
@@ -10,7 +10,7 @@ final ValueNotifier<bool> remoteMode = ValueNotifier<bool>(false);
 
 bool _installed = false;
 
-const Set<LogicalKeyboardKey> _remoteKeys = <LogicalKeyboardKey>{
+final Set<LogicalKeyboardKey> _remoteKeys = <LogicalKeyboardKey>{
   LogicalKeyboardKey.arrowUp,
   LogicalKeyboardKey.arrowDown,
   LogicalKeyboardKey.arrowLeft,

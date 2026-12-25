@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 class EHKeyboardListener extends StatelessWidget {
   /// Remote centre button (KEYCODE_DPAD_CENTER) arrives as [LogicalKeyboardKey.select],
   /// gamepads use gameButtonA and some keyboards send numpadEnter.
-  static const Set<LogicalKeyboardKey> enterAliases = <LogicalKeyboardKey>{
+  static final Set<LogicalKeyboardKey> enterAliases = <LogicalKeyboardKey>{
     LogicalKeyboardKey.select,
     LogicalKeyboardKey.gameButtonA,
     LogicalKeyboardKey.numpadEnter,
