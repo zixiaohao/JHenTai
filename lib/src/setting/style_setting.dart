@@ -45,11 +45,11 @@ class StyleSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCircl
           : Brightness.dark;
 
   /// If the current window width is too small, App will degrade to mobile mode. Use [actualLayout] to indicate actual layout.
-  LayoutMode actualLayout = PlatformDispatcher.instance.views.first.physicalSize.width / PlatformDispatcher.instance.views.first.devicePixelRatio < 600
+  LayoutMode actualLayout = kTvBuild
       ? LayoutMode.mobileV2
-      : GetPlatform.isDesktop
-          ? LayoutMode.desktop
-          : kTvBuild
+      : PlatformDispatcher.instance.views.first.physicalSize.width / PlatformDispatcher.instance.views.first.devicePixelRatio < 600
+          ? LayoutMode.mobileV2
+          : GetPlatform.isDesktop
               ? LayoutMode.desktop
               : LayoutMode.tabletV2;
 
@@ -79,9 +79,9 @@ class StyleSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCircl
 
   /// The layout actually applied for [layoutMode], degrade to mobile layout if the window width is under 600.
   LayoutMode resolveActualLayout(LayoutMode layoutMode) {
-    // TV: the desktop layout (side tab bar + list/detail panes) is the right shape for a 16:9 screen.
-    if (kTvBuild && Get.width >= 720) {
-      return LayoutMode.desktop;
+    // TV: single-column mobile layout — split panes are hard to navigate with a D-pad.
+    if (kTvBuild) {
+      return LayoutMode.mobileV2;
     }
     if (layoutMode == LayoutMode.mobileV2 || layoutMode == LayoutMode.mobile || Get.width < 600) {
       return LayoutMode.mobileV2;
