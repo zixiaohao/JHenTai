@@ -276,7 +276,18 @@ class EhShieldTunnel {
     _close();
   }
 
-  Future<void> sendData(List<int> data) => _send(0x02, data);
+  static const int _maxDataChunk = 32768;
+
+  Future<void> sendData(List<int> data) async {
+    if (data.length <= _maxDataChunk) {
+      await _send(0x02, data);
+      return;
+    }
+    for (int off = 0; off < data.length; off += _maxDataChunk) {
+      final int end = off + _maxDataChunk > data.length ? data.length : off + _maxDataChunk;
+      await _send(0x02, data.sublist(off, end));
+    }
+  }
 
   Future<void> close() async {
     if (_dead) return;
