@@ -5,6 +5,7 @@ import 'package:jhentai/src/service/log.dart';
 import 'package:jhentai/src/utils/string_uril.dart';
 import 'package:system_network_proxy/system_network_proxy.dart';
 
+import '../network/ehshield/ehshield.dart';
 import '../setting/network_setting.dart';
 
 Future<String> getSystemProxyAddress() async {
