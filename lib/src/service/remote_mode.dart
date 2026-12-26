@@ -26,6 +26,29 @@ final Set<LogicalKeyboardKey> _remoteKeys = <LogicalKeyboardKey>{
   LogicalKeyboardKey.numpadEnter,
 };
 
+/// Called when the TV remote MENU key is pressed (Android KEYCODE_MENU ->
+/// [LogicalKeyboardKey.contextMenu]). Set by the active layout (e.g. the mobile
+/// layout opens its drawer with it).
+VoidCallback? onRemoteMenuKey;
+
+final Set<LogicalKeyboardKey> _menuKeys = <LogicalKeyboardKey>{
+  LogicalKeyboardKey.contextMenu,
+  LogicalKeyboardKey.metaLeft,
+  LogicalKeyboardKey.metaRight,
+};
+
+/// Native side intercepts KEYCODE_MENU (some TV boxes swallow it before Flutter
+/// sees it) and calls back here.
+void installRemoteMenuChannel() {
+  const MethodChannel('top.jtmonster.jhentai.remote').setMethodCallHandler((MethodCall call) async {
+    if (call.method == 'onMenuKey') {
+      onRemoteMenuKey?.call();
+      return true;
+    }
+    return null;
+  });
+}
+
 /// Observes key events once and flips [remoteMode] when a remote key is seen.
 void installRemoteModeDetector() {
   if (_installed) return;
@@ -36,6 +59,13 @@ void installRemoteModeDetector() {
   HardwareKeyboard.instance.addHandler((KeyEvent event) {
     if (event is KeyDownEvent && !remoteMode.value && _remoteKeys.contains(event.logicalKey)) {
       remoteMode.value = true;
+    }
+    if (event is KeyDownEvent && _menuKeys.contains(event.logicalKey)) {
+      final VoidCallback? cb = onRemoteMenuKey;
+      if (cb != null) {
+        cb();
+        return true;
+      }
     }
     return false;
   });

@@ -143,6 +143,7 @@ void main(List<String> args) async {
   runApp(const MyApp());
 
   externalImportService.init();
+  installRemoteMenuChannel();
 }
 
 class MyApp extends StatelessWidget {

@@ -28,8 +28,25 @@ class MobileLayoutPageV2 extends StatelessWidget {
 
   MobileLayoutPageV2({Key? key}) : super(key: key);
 
+  void _toggleDrawerByRemote() {
+    final ScaffoldState? scaffold = MobileLayoutPageV2State.scaffoldKey.currentState;
+    if (scaffold == null || !scaffold.mounted) return;
+    // Ignore when a full-screen page (details / read) is on top of the home route.
+    final ModalRoute<dynamic>? route = ModalRoute.of(scaffold.context);
+    if (route != null && !route.isCurrent) return;
+    if (scaffold.isDrawerOpen) {
+      scaffold.closeDrawer();
+    } else if (scaffold.isEndDrawerOpen) {
+      scaffold.closeEndDrawer();
+    } else {
+      scaffold.openDrawer();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    onRemoteMenuKey = _toggleDrawerByRemote;
+
     return Obx(
       () => WillPopInterceptor(
         child: Scaffold(
@@ -68,6 +85,7 @@ class MobileLayoutPageV2 extends StatelessWidget {
                     scrollCacheExtent: ScrollCacheExtent.pixels(1000),
                     itemBuilder: (context, index) => ListTile(
                       dense: true,
+                      autofocus: state.selectedDrawerTabIndex == index,
                       title: Text(state.icons[index].name.name.tr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                       selected: state.selectedDrawerTabIndex == index,
                       selectedTileColor: UIConfig.mobileDrawerSelectedTileColor(context),

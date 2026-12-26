@@ -6,6 +6,7 @@ import 'package:jhentai/src/extension/string_extension.dart';
 import 'package:jhentai/src/model/gallery_image.dart';
 import 'package:jhentai/src/utils/route_util.dart';
 import 'package:jhentai/src/widget/eh_image.dart';
+import 'package:jhentai/src/widget/eh_remote_focusable.dart';
 import 'package:jhentai/src/widget/eh_wheel_speed_controller.dart';
 import 'package:jhentai/src/service/super_resolution_service.dart';
 
@@ -255,25 +256,28 @@ class GridGallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTapWidget,
-      onLongPressStart: onLongPress == null ? null : (details) => onLongPress!(details.globalPosition),
-      onSecondaryTapDown: onSecondTap == null ? null : (details) => onSecondTap!(details.globalPosition),
-      onTertiaryTapDown: (_) => onTertiaryTap?.call(),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Expanded(
-            child: Stack(
-              children: [widget, buildChips(context)],
+    return EHRemoteFocusable(
+      onActivate: onTapWidget,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTapWidget,
+        onLongPressStart: onLongPress == null ? null : (details) => onLongPress!(details.globalPosition),
+        onSecondaryTapDown: onSecondTap == null ? null : (details) => onSecondTap!(details.globalPosition),
+        onTertiaryTapDown: (_) => onTertiaryTap?.call(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Expanded(
+              child: Stack(
+                children: [widget, buildChips(context)],
+              ),
             ),
-          ),
-          GestureDetector(
-            onTap: onTapTitle,
-            child: Center(child: Text(title.breakWord, maxLines: 1, overflow: TextOverflow.ellipsis)),
-          ),
-        ],
+            GestureDetector(
+              onTap: onTapTitle,
+              child: Center(child: Text(title.breakWord, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -367,13 +371,15 @@ class GridGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      onSecondaryTapDown: onSecondTap == null ? null : (details) => onSecondTap!(details.globalPosition),
-      onLongPressStart: onLongPress == null ? null : (details) => onLongPress!(details.globalPosition),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+    return EHRemoteFocusable(
+      onActivate: onTap,
+      child: GestureDetector(
+        onTap: onTap,
+        onSecondaryTapDown: onSecondTap == null ? null : (details) => onSecondTap!(details.globalPosition),
+        onLongPressStart: onLongPress == null ? null : (details) => onLongPress!(details.globalPosition),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
           Expanded(
             child: Container(
               decoration: BoxDecoration(color: UIConfig.downloadPageGridViewGroupBackGroundColor(context), borderRadius: BorderRadius.circular(8)),
@@ -405,6 +411,7 @@ class GridGroup extends StatelessWidget {
           ),
           Text('$groupName${contentSize == null ? '' : '(' + contentSize.toString() + ')'}', maxLines: 1, overflow: TextOverflow.ellipsis),
         ],
+      ),
       ),
     );
   }

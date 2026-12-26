@@ -21,6 +21,7 @@ class MainActivity : FlutterFragmentActivity() {
     private var interceptVolumeEvent = false
     private lateinit var volumeMethodChannel: MethodChannel
     private lateinit var importMethodChannel: MethodChannel
+    private lateinit var menuMethodChannel: MethodChannel
     private var pendingImportJson: String? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -29,6 +30,11 @@ class MainActivity : FlutterFragmentActivity() {
         volumeMethodChannel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             "top.jtmonster.jhentai.volume.event.intercept"
+        )
+
+        menuMethodChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "top.jtmonster.jhentai.remote"
         )
 
         importMethodChannel = MethodChannel(
@@ -120,6 +126,23 @@ class MainActivity : FlutterFragmentActivity() {
         } catch (_: Exception) {
             // Flutter engine not ready yet: Dart will pick it up via getPendingImport.
         }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // TV remote MENU / SETTINGS keys: toggle the drawer. Intercepted here
+        // because some boxes consume KEYCODE_MENU before Flutter gets it.
+        if (event.action == KeyEvent.ACTION_DOWN &&
+            (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_SETTINGS)
+        ) {
+            if (::menuMethodChannel.isInitialized) {
+                try {
+                    menuMethodChannel.invokeMethod("onMenuKey", null)
+                } catch (_: Exception) {
+                }
+            }
+            return true
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
