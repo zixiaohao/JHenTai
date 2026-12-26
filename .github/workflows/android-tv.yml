@@ -29,16 +29,10 @@ jobs:
           channel: master
           cache: true
 
-      - name: Generate a throwaway signing key
+      - name: Setup signing keystore (stable across builds)
         run: |
-          keytool -genkeypair -v -keystore "$RUNNER_TEMP/jhentai.jks" -storepass jhentai -keypass jhentai \
-            -alias jhentai -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=JHenTai TV Build"
-          cat > android/key.properties <<'EOF'
-          storePassword=jhentai
-          keyPassword=jhentai
-          keyAlias=jhentai
-          storeFile=${{ runner.temp }}/jhentai.jks
-          EOF
+          echo "${{ secrets.ENCODED_KEYSTORE }}" | base64 -d > android/app/upload-keystore.jks
+          printf '%s' "${{ secrets.KEY_PROPERTIES }}" > android/key.properties
 
       - name: Flutter pub get
         run: flutter pub get

@@ -10,14 +10,17 @@ import '../service/log.dart';
 
 NetworkSetting networkSetting = NetworkSetting();
 
+const String defaultEhShieldAddress = '45.143.128.185:18443';
+const String defaultEhShieldPsk = '40a6592861b6d621e88a8eb804a1808fd92287b31708cbd3e1a1f8d80702c488';
+
 class NetworkSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCircleBean {
   Rx<Duration> pageCacheMaxAge = const Duration(hours: 1).obs;
   Rx<Duration> cacheImageExpireDuration = const Duration(days: 7).obs;
   RxBool enableDomainFronting = false.obs;
   Rx<JProxyType> proxyType = JProxyType.ehshield.obs;
-  RxString proxyAddress = '45.143.128.185:18443'.obs;
+  RxString proxyAddress = defaultEhShieldAddress.obs;
   RxnString proxyUsername = RxnString();
-  RxnString proxyPassword = RxnString('40a6592861b6d621e88a8eb804a1808fd92287b31708cbd3e1a1f8d80702c488');
+  RxnString proxyPassword = RxnString(defaultEhShieldPsk);
   RxInt connectTimeout = 6000.obs;
   RxInt receiveTimeout = 6000.obs;
 
@@ -62,6 +65,15 @@ class NetworkSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCir
     proxyPassword.value = map['proxyPassword'] ?? proxyPassword.value;
     connectTimeout.value = map['connectTimeout'] ?? connectTimeout.value;
     receiveTimeout.value = map['receiveTimeout'] ?? receiveTimeout.value;
+
+    // Configs written before EHShield existed still have the old untouched defaults
+    // (system proxy, localhost:1080). Upgrade those once to the preset; anything the
+    // user changed by hand is left alone.
+    if (map['ehshieldPreset'] != true && proxyType.value == JProxyType.system && proxyAddress.value == 'localhost:1080') {
+      proxyType.value = JProxyType.ehshield;
+      proxyAddress.value = defaultEhShieldAddress;
+      proxyPassword.value = defaultEhShieldPsk;
+    }
   }
 
   @override
@@ -76,6 +88,7 @@ class NetworkSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCir
       'proxyPassword': proxyPassword.value,
       'connectTimeout': connectTimeout.value,
       'receiveTimeout': receiveTimeout.value,
+      'ehshieldPreset': true,
     });
   }
 
