@@ -6,6 +6,7 @@ import 'package:jhentai/src/pages/layout/desktop/desktop_home_page.dart';
 import 'package:jhentai/src/pages/layout/desktop/desktop_layout_page_state.dart';
 
 import '../../../config/ui_config.dart';
+import '../../../service/remote_mode.dart';
 import '../../../routes/routes.dart';
 import '../../../service/windows_service.dart';
 import '../../../setting/preference_setting.dart';
@@ -88,11 +89,11 @@ class DesktopLayoutPage extends StatelessWidget {
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),
                 transitionBuilder: (child, animation) => FadeTransition(opacity: animation, child: child),
-                child: state.hoveringTabIndex != index
+                child: !kTvBuild && state.hoveringTabIndex != index
                     ? null
                     : Text(
                         state.icons[index].name.name.tr,
-                        style: const TextStyle(fontSize: 12),
+                        style: TextStyle(fontSize: kTvBuild ? 14 : 12),
                         maxLines: 2,
                         overflow: TextOverflow.visible,
                       ),

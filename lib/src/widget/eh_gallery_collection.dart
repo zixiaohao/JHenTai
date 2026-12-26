@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_list_view/flutter_list_view.dart';
 import 'package:get/get.dart';
 import 'package:jhentai/src/config/ui_config.dart';
+import 'package:jhentai/src/service/remote_mode.dart';
 import 'package:jhentai/src/service/archive_download_service.dart';
 import 'package:jhentai/src/service/gallery_download/gallery_download_service.dart';
 import 'package:jhentai/src/widget/loading_state_indicator.dart';
@@ -66,14 +67,14 @@ Widget EHGalleryCollection({
       key: key,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       sliver: SliverWaterfallFlow(
-        gridDelegate: styleSetting.crossAxisCountInWaterFallFlow.value == null
+        gridDelegate: styleSetting.crossAxisCountInWaterFallFlow.value == null && !kTvBuild
             ? SliverWaterfallFlowDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: listMode == ListMode.waterfallFlowBig ? UIConfig.waterFallFlowCardWidthBig : UIConfig.waterFallFlowCardWidthSmall,
                 mainAxisSpacing: listMode == ListMode.waterfallFlowBig ? 10 : 5,
                 crossAxisSpacing: 5,
               )
             : SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                crossAxisCount: styleSetting.crossAxisCountInWaterFallFlow.value!,
+                crossAxisCount: styleSetting.crossAxisCountInWaterFallFlow.value ?? 3,
                 mainAxisSpacing: listMode == ListMode.waterfallFlowBig ? 10 : 5,
                 crossAxisSpacing: 5,
               ),

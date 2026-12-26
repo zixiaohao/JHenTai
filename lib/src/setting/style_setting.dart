@@ -9,6 +9,7 @@ import 'package:jhentai/src/service/jh_service.dart';
 import 'package:jhentai/src/service/log.dart';
 
 import '../model/jh_layout.dart';
+import '../service/remote_mode.dart';
 
 StyleSetting styleSetting = StyleSetting();
 
@@ -48,7 +49,9 @@ class StyleSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCircl
       ? LayoutMode.mobileV2
       : GetPlatform.isDesktop
           ? LayoutMode.desktop
-          : LayoutMode.tabletV2;
+          : kTvBuild
+              ? LayoutMode.desktop
+              : LayoutMode.tabletV2;
 
   bool get isInMobileLayout => actualLayout == LayoutMode.mobileV2 || actualLayout == LayoutMode.mobile;
 
@@ -76,6 +79,10 @@ class StyleSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCircl
 
   /// The layout actually applied for [layoutMode], degrade to mobile layout if the window width is under 600.
   LayoutMode resolveActualLayout(LayoutMode layoutMode) {
+    // TV: the desktop layout (side tab bar + list/detail panes) is the right shape for a 16:9 screen.
+    if (kTvBuild && Get.width >= 720) {
+      return LayoutMode.desktop;
+    }
     if (layoutMode == LayoutMode.mobileV2 || layoutMode == LayoutMode.mobile || Get.width < 600) {
       return LayoutMode.mobileV2;
     }

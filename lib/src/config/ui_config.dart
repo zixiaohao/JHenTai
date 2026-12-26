@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:jhentai/src/service/remote_mode.dart';
 import 'package:jhentai/src/setting/style_setting.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
@@ -165,9 +166,9 @@ class UIConfig {
   static Color desktopLeftTabIconColor(BuildContext context) => Theme.of(context).colorScheme.onSurface;
   static const double desktopTitleBarHeight = 32;
   static const double desktopFullScreenTopPadding = 12;
-  static const double desktopLeftTabBarWidth = 56;
-  static const double desktopLeftTabBarItemHeight = 60;
-  static const double desktopLeftTabBarTextHeight = 18;
+  static const double desktopLeftTabBarWidth = kTvBuild ? 84 : 56;
+  static const double desktopLeftTabBarItemHeight = kTvBuild ? 78 : 60;
+  static const double desktopLeftTabBarTextHeight = kTvBuild ? 26 : 18;
 
   /// mobile home page
   static Color loginAvatarBackGroundColor(BuildContext context) => Theme.of(context).colorScheme.surfaceContainerHighest;
@@ -189,10 +190,10 @@ class UIConfig {
   );
 
   /// Gallery card
-  static const double galleryCardHeight = 200;
-  static const double galleryCardHeightWithoutTags = 125;
-  static const double galleryCardCoverWidth = 140;
-  static const double galleryCardCoverWidthWithoutTags = 85;
+  static const double galleryCardHeight = kTvBuild ? 250 : 200;
+  static const double galleryCardHeightWithoutTags = kTvBuild ? 160 : 125;
+  static const double galleryCardCoverWidth = kTvBuild ? 170 : 140;
+  static const double galleryCardCoverWidthWithoutTags = kTvBuild ? 105 : 85;
   static const double galleryCardTitleSize = 15;
   static const double galleryCardTextSize = 12;
   static const double galleryCardReadProgressIndicatorSize = 9;
