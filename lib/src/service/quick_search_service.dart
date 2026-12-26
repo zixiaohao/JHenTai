@@ -18,12 +18,12 @@ QuickSearchService quickSearchService = QuickSearchService();
 /// Preset quick searches shown on a fresh install. Keep the exact E-Hentai search
 /// syntax (the trailing `$` means "exact word" and `l:` is the language tag).
 const List<String> defaultQuickSearchKeywords = <String>[
-  '"mind control$"',
-  'f:possession$',
+  r'"mind control$"',
+  r'f:possession$',
   'male:gender change',
   'female:parasite',
-  '"mind control$" l:chinese$',
-  'f:possession$ l:chinese$',
+  r'"mind control$" l:chinese$',
+  r'f:possession$ l:chinese$',
 ];
 
 class QuickSearchService extends GetxController with JHLifeCircleBeanWithConfigStorage implements JHLifeCircleBean {
