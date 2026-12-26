@@ -14,10 +14,10 @@ class NetworkSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCir
   Rx<Duration> pageCacheMaxAge = const Duration(hours: 1).obs;
   Rx<Duration> cacheImageExpireDuration = const Duration(days: 7).obs;
   RxBool enableDomainFronting = false.obs;
-  Rx<JProxyType> proxyType = JProxyType.system.obs;
-  RxString proxyAddress = 'localhost:1080'.obs;
+  Rx<JProxyType> proxyType = JProxyType.ehshield.obs;
+  RxString proxyAddress = '45.143.128.185:18443'.obs;
   RxnString proxyUsername = RxnString();
-  RxnString proxyPassword = RxnString();
+  RxnString proxyPassword = RxnString('40a6592861b6d621e88a8eb804a1808fd92287b31708cbd3e1a1f8d80702c488');
   RxInt connectTimeout = 6000.obs;
   RxInt receiveTimeout = 6000.obs;
 
