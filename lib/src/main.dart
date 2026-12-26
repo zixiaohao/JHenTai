@@ -27,6 +27,7 @@ import 'package:jhentai/src/service/local_gallery_service.dart';
 import 'package:jhentai/src/service/log.dart';
 import 'package:jhentai/src/service/path_service.dart';
 import 'package:jhentai/src/service/quick_search_service.dart';
+import 'package:jhentai/src/service/external_import_service.dart';
 import 'package:jhentai/src/service/read_progress_service.dart';
 import 'package:jhentai/src/service/remote_mode.dart';
 import 'package:jhentai/src/service/schedule_service.dart';
@@ -140,6 +141,8 @@ void main(List<String> args) async {
   }
 
   runApp(const MyApp());
+
+  externalImportService.init();
 }
 
 class MyApp extends StatelessWidget {
