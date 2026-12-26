@@ -15,6 +15,17 @@ import 'log.dart';
 
 QuickSearchService quickSearchService = QuickSearchService();
 
+/// Preset quick searches shown on a fresh install. Keep the exact E-Hentai search
+/// syntax (the trailing `$` means "exact word" and `l:` is the language tag).
+const List<String> defaultQuickSearchKeywords = <String>[
+  '"mind control$"',
+  'f:possession$',
+  'male:gender change',
+  'female:parasite',
+  '"mind control$" l:chinese$',
+  'f:possession$ l:chinese$',
+];
+
 class QuickSearchService extends GetxController with JHLifeCircleBeanWithConfigStorage implements JHLifeCircleBean {
   LinkedHashMap<String, SearchConfig> quickSearchConfigs = LinkedHashMap();
 
@@ -38,6 +49,13 @@ class QuickSearchService extends GetxController with JHLifeCircleBeanWithConfigS
   @override
   Future<void> doInitBean() async {
     Get.put(this, permanent: true);
+
+    // Nothing stored yet -> seed the presets (a stored config replaces them).
+    if (quickSearchConfigs.isEmpty) {
+      for (final String keyword in defaultQuickSearchKeywords) {
+        quickSearchConfigs[keyword] = SearchConfig(keyword: keyword);
+      }
+    }
   }
 
   @override
