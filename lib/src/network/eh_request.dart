@@ -266,6 +266,15 @@ emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
           type: ProxyType.direct,
           address: '',
         );
+      case JProxyType.ehshield:
+        final int? bridgePort = EhShieldBridge.instance.port;
+        if (bridgePort == null) {
+          return null;
+        }
+        return ProxyConfig(
+          type: ProxyType.socks5,
+          address: '127.0.0.1:$bridgePort',
+        );
     }
   }
 

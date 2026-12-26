@@ -41,6 +41,14 @@ Future<String Function(Uri)> findProxySettingFunc(ValueGetter<String> systemProx
     return configAddress;
   }
 
+  if (networkSetting.proxyType.value == JProxyType.ehshield) {
+    final int bridgePort = await EhShieldBridge.instance.ensureStarted(
+      serverAddress: networkSetting.proxyAddress.value,
+      pskText: networkSetting.proxyPassword.value ?? '',
+    );
+    return (_) => 'SOCKS5 127.0.0.1:$bridgePort; DIRECT';
+  }
+
   return (_) {
     switch (networkSetting.proxyType.value) {
       case JProxyType.system:
@@ -52,6 +60,7 @@ Future<String Function(Uri)> findProxySettingFunc(ValueGetter<String> systemProx
       case JProxyType.socks4:
         return 'SOCKS4 ${configProxyAddress()}; DIRECT';
       case JProxyType.direct:
+      case JProxyType.ehshield:
         return 'DIRECT';
     }
   };

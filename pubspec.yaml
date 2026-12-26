@@ -120,6 +120,7 @@ dependencies:
   integral_isolates: 0.4.1
   screen_brightness: 0.2.2+1
   crypto: 3.0.3
+  cryptography: ^2.7.0
   csv: 5.1.1
   dotted_border: 2.1.0
   j_downloader:

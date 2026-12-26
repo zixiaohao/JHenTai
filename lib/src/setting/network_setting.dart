@@ -125,4 +125,4 @@ class NetworkSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCir
   }
 }
 
-enum JProxyType { system, http, socks5, socks4, direct }
+enum JProxyType { system, http, socks5, socks4, direct, ehshield }

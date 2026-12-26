@@ -61,6 +61,7 @@ class _SettingProxyPageState extends State<SettingProxyPage> {
             DropdownMenuItem(child: Text('socks5Proxy'.tr), value: JProxyType.socks5),
             DropdownMenuItem(child: Text('socks4Proxy'.tr), value: JProxyType.socks4),
             DropdownMenuItem(child: Text('directProxy'.tr), value: JProxyType.direct),
+            const DropdownMenuItem(child: Text('EHShield'), value: JProxyType.ehshield),
           ],
           onChanged: (JProxyType? value) {
             proxyType = value!;
