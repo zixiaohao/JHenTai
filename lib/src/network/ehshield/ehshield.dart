@@ -104,7 +104,10 @@ class _ByteReader {
   }
 
   Future<void> _wait() {
-    if (_len > 0 || _eof) return Future<void>.value();
+    // NOTE: must not short-circuit on _len > 0 — read(n) only calls _wait() while
+    // _len < n, so returning an already-completed future here spins forever and
+    // freezes the UI isolate.
+    if (_eof) return Future<void>.value();
     _signal ??= Completer<void>();
     return _signal!.future;
   }
