@@ -97,6 +97,18 @@ class ExternalImportService extends GetxController {
     // Keep the original manifest for metadata consumers / future UI.
     await File(p.join(dir.path, 'external_comic.json')).writeAsString(jsonStr);
 
+    // Emit ComicInfo.xml so the folder matches the on-disk external comic format.
+    final Object? rawTags = comic['tags'];
+    final String tags = rawTags is List ? rawTags.map((e) => e.toString()).join(', ') : '';
+    final String comicInfo = '<ComicInfo>\n'
+        '  <Series>${_xml(title)}</Series>\n'
+        '  <Writer>${_xml((comic['author'] ?? '').toString())}</Writer>\n'
+        '  <Genre>${_xml(tags)}</Genre>\n'
+        '  <PageCount>$index</PageCount>\n'
+        '  <LanguageISO>${_xml((comic['language'] ?? '').toString())}</LanguageISO>\n'
+        '</ComicInfo>\n';
+    await File(p.join(dir.path, 'ComicInfo.xml')).writeAsString(comicInfo);
+
     await localGalleryService.refreshLocalGalleries();
     log.info('External import done: $title, $index pages -> ${dir.path}');
     return index;
@@ -110,6 +122,12 @@ class ExternalImportService extends GetxController {
     final String path = uri.startsWith('file://') ? Uri.parse(uri).toFilePath() : uri;
     await File(path).copy(dest);
   }
+
+  static String _xml(String s) => s
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
 
   static String _extOf(String uri) {
     final String clean = uri.split('?').first.split('#').first;

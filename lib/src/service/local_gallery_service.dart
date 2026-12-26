@@ -66,7 +66,12 @@ class LocalGalleryService extends GetxController with GridBasePageServiceMixin, 
   }
 
   List<GalleryImage> getGalleryImages(LocalGallery gallery) {
-    List<File> imageFiles = Directory(gallery.path).listSync().whereType<File>().where((image) => FileUtil.isImageExtension(image.path)).toList()
+    List<File> imageFiles = Directory(gallery.path)
+        .listSync()
+        .whereType<File>()
+        .where((image) => FileUtil.isImageExtension(image.path))
+        .where((image) => basename(image.path).toLowerCase() != 'thumb.webp')
+        .toList()
       ..sort(FileUtil.naturalCompareFile);
 
     return imageFiles
@@ -201,8 +206,30 @@ class LocalGalleryService extends GetxController with GridBasePageServiceMixin, 
   }
 
   void _initGalleryInfoInMemory(Directory galleryDir, File coverImage, String parentPath) {
+    String title = basename(galleryDir.path);
+
+    // External comics (ComicInfo.xml, like ComicRack/CBZ folders) carry their own
+    // metadata; see docs/external-import.md.
+    File comicInfo = File(join(galleryDir.path, 'ComicInfo.xml'));
+    if (comicInfo.existsSync()) {
+      try {
+        String xml = comicInfo.readAsStringSync();
+        String? series = RegExp(r'<Series>([\s\S]*?)</Series>').firstMatch(xml)?.group(1);
+        String? alt = RegExp(r'<AlternateSeries>([\s\S]*?)</AlternateSeries>').firstMatch(xml)?.group(1);
+        String t = (series ?? alt ?? '').replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').trim();
+        if (t.isNotEmpty) {
+          title = t;
+        }
+      } catch (_) {}
+    }
+
+    File thumb = File(join(galleryDir.path, 'thumb.webp'));
+    if (thumb.existsSync()) {
+      coverImage = thumb;
+    }
+
     LocalGallery gallery = LocalGallery(
-      title: basename(galleryDir.path),
+      title: title,
       path: galleryDir.path,
       cover: GalleryImage(
         url: '',

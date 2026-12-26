@@ -3,7 +3,42 @@
 其它 App（如本文件第 5 节的 "ComicDrop"）可以把**元数据 + 章节/页面目录**交给 JHenTai / EhViewer，
 由阅读器落盘到自己的本地图库。导入不经过 E-Hentai 网络，也不需要共享存储权限。
 
-## 1. 清单（manifest）格式
+## 1. 磁盘格式：不压缩的文件夹（ComicInfo.xml）
+
+外部漫画在磁盘上**是普通文件夹，不打 zip**，沿用 ComicRack / CBZ 的 ComicInfo.xml 约定：
+
+```
+<漫画目录>/
+  ComicInfo.xml
+  00000001.webp
+  00000002.webp
+  ...
+  thumb.webp          # 可选，第一张 = 封面
+```
+
+ComicInfo.xml 样例（E-Hentai 转出来的样本就是这样）：
+
+```xml
+<ComicInfo>
+  <Series>[Marialite (fuka)] Seigi no Mikata o Otosu Houhou 2 [Chinese]</Series>
+  <AlternateSeries>[Marialite (ふーか)] 正義の味方を堕とす方法 2 [中国翻訳]</AlternateSeries>
+  <Writer>marialite</Writer>
+  <Penciller>fuka</Penciller>
+  <Genre>m:gender change, f:big breasts, f:corruption, ...</Genre>
+  <Web>https://exhentai.org/g/3201267/5267388b3e</Web>
+  <PageCount>31</PageCount>
+  <LanguageISO>zh</LanguageISO>
+  <CommunityRating>2.6</CommunityRating>
+</ComicInfo>
+```
+
+- 页面文件按自然序排序即阅读顺序；`thumb.webp` 是封面，**不计入页面**。
+- 标题优先取 `<Series>`，缺省用 `<AlternateSeries>`，再缺省用目录名。
+- 导入方式：外部 app 把整个目录放进阅读器能读到的位置（JHenTai：`extraGalleryScanPath` 里的目录，
+  默认 `<visibleDir>/local_gallery`），或在清单里用 `folder` 字段指向该目录，由阅读器复制进去。
+- 不需要 `manifest.json`：一个带 `ComicInfo.xml` 的文件夹本身就是一部漫画。
+
+## 2. 清单（manifest）格式（可选）
 
 UTF-8 JSON，一个对象：
 
@@ -39,7 +74,7 @@ UTF-8 JSON，一个对象：
 - 没有 `chapters` 时允许直接用 `comic.pages`（单话）。
 - 未知字段忽略；`version` 不匹配时拒绝。
 
-## 2. 投递方式
+## 3. 投递方式
 
 ### 2.1 首选：ACTION_VIEW + content URI + 专用 MIME
 
@@ -77,7 +112,7 @@ EXTRA_TEXT = manifest 的 JSON 字符串
 ```
 仅用于清单很小（没有图片 URI）的情况；页面仍然要能通过 URI 访问。
 
-## 3. 接收方的落盘规则
+## 4. 接收方的落盘规则
 
 - JHenTai：`<visibleDir>/local_gallery/<安全化的标题>/`，按顺序重命名 `0001.jpg`、`0002.jpg`…；
   同时写入 `external_comic.json`（原始清单，便于以后展示元数据）；随后刷新 `LocalGalleryService`，
@@ -86,14 +121,14 @@ EXTRA_TEXT = manifest 的 JSON 字符串
 
 图片返回格式保持原样（jpg/png/webp 由扩展名或 Content-Type 判断），不做转码，避免二次压缩。
 
-## 4. 安全
+## 5. 安全
 
 - 只接受 `content://`/`file://`/绝对路径，拒绝 `http(s)://`（防止 SSRF / 慢速下载）。
 - 目标路径用标题的 SHA-1 或白名单字符做目录名，禁止 `..`、`/`、`\`。
 - 每个 URI 复制时限制单文件大小（如 50 MB）和总页数（如 2000）。
 - 覆盖同一 `id` 时先复制到临时目录再原子改名，避免半成品目录。
 
-## 5. 外部导入 App 预研：ComicDrop
+## 6. 外部导入 App 预研：ComicDrop
 
 **目标**：在手机/电视上把本地目录、ZIP/CBZ 的漫画批量“投”进 JHenTai / EhViewer。
 
