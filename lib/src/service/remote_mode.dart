@@ -33,8 +33,6 @@ VoidCallback? onRemoteMenuKey;
 
 final Set<LogicalKeyboardKey> _menuKeys = <LogicalKeyboardKey>{
   LogicalKeyboardKey.contextMenu,
-  LogicalKeyboardKey.metaLeft,
-  LogicalKeyboardKey.metaRight,
 };
 
 /// Native side intercepts KEYCODE_MENU (some TV boxes swallow it before Flutter
