@@ -1,3 +1,4 @@
+import 'package:jhentai/src/widget/eh_remote_focusable.dart';
 import 'package:flutter/rendering.dart';
 import 'dart:math';
 
@@ -477,7 +478,11 @@ class DetailsPage extends StatelessWidget with Scroll2TopPageMixin {
         }
       },
       child: styleSetting.isInMobileLayout ? _buildInfoInThreeRows(context) : _buildInfoInTwoRows(),
-    );
+    ).tvFocusable(() {
+      if (state.galleryDetails != null) {
+        Get.dialog(EHGalleryDetailDialog(galleryDetail: state.galleryDetails!));
+      }
+    });
   }
 
   Widget _buildInfoInTwoRows() {
@@ -1369,7 +1374,7 @@ class DetailsPage extends StatelessWidget with Scroll2TopPageMixin {
                       ),
                     ).enableMouseDrag(withScrollBar: false),
                   ),
-                ),
+                ).tvFocusable(() => toRoute(Routes.comment, arguments: state.galleryDetails!.comments)),
             ],
           ).fadeIn().marginSymmetric(horizontal: UIConfig.detailPagePadding);
         },
@@ -1424,7 +1429,7 @@ class DetailsPage extends StatelessWidget with Scroll2TopPageMixin {
                                           borderRadius: BorderRadius.circular(8),
                                         ),
                                 ),
-                              ),
+                              ).tvFocusable(() => logic.goToReadPage(index)),
                             ),
                           ),
                           const SizedBox(height: 3),

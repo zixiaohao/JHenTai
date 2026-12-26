@@ -8,7 +8,9 @@ import 'package:jhentai/src/extension/widget_extension.dart';
 import 'package:jhentai/src/pages/download/grid/local/local_gallery_grid_page.dart';
 import 'package:jhentai/src/service/local_config_service.dart';
 import 'package:jhentai/src/service/storage_service.dart';
+import 'package:jhentai/src/service/remote_mode.dart';
 import 'package:jhentai/src/setting/preference_setting.dart';
+import 'package:jhentai/src/widget/eh_remote_focusable.dart';
 import 'package:simple_animations/animation_controller_extension/animation_controller_extension.dart';
 import 'package:simple_animations/animation_mixin/animation_mixin.dart';
 import '../../config/ui_config.dart';
@@ -94,6 +96,50 @@ class DownloadPageSegmentControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: remoteMode,
+      builder: (BuildContext context, bool remote, _) => remote ? _buildRemote(context) : _buildTouch(context),
+    );
+  }
+
+  /// TV remote: the Cupertino segmented control is gesture-only, so use
+  /// focusable chips instead.
+  Widget _buildRemote(BuildContext context) {
+    Widget item(DownloadPageGalleryType type, String label) {
+      final bool selected = galleryType == type;
+      return EHRemoteFocusable(
+        onActivate: () => DownloadPageBodyTypeChangeNotification(galleryType: type).dispatch(context),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          margin: const EdgeInsets.symmetric(horizontal: 3),
+          decoration: selected
+              ? BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary,
+                  borderRadius: BorderRadius.circular(10),
+                )
+              : null,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: selected ? Theme.of(context).colorScheme.onPrimary : Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        item(DownloadPageGalleryType.download, 'download'.tr),
+        item(DownloadPageGalleryType.archive, 'archive'.tr),
+        item(DownloadPageGalleryType.local, 'local'.tr),
+      ],
+    );
+  }
+
+  Widget _buildTouch(BuildContext context) {
     return CupertinoSlidingSegmentedControl<DownloadPageGalleryType>(
       groupValue: galleryType,
       padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 3),

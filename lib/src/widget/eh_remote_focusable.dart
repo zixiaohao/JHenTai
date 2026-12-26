@@ -84,3 +84,9 @@ class _EHRemoteFocusableState extends State<EHRemoteFocusable> {
     );
   }
 }
+
+
+extension EHTvFocusExtension on Widget {
+  /// Wraps a gesture-only widget so a TV remote can focus and activate it.
+  Widget tvFocusable(VoidCallback? onActivate) => EHRemoteFocusable(onActivate: onActivate, child: this);
+}

@@ -1,3 +1,4 @@
+import 'package:jhentai/src/widget/eh_remote_focusable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:get/get.dart';
@@ -131,7 +132,7 @@ class LocalGalleryListPage extends StatelessWidget with Scroll2TopPageMixin {
         logic.isAtRootPath ? childPath : p.relative(childPath, from: state.currentPath),
         Icons.folder_special,
       ).marginAll(5),
-    );
+    ).tvFocusable(() => logic.pushRoute(childPath));
   }
 
   Widget parentDirectoryItemBuilder(BuildContext context) {
@@ -139,7 +140,7 @@ class LocalGalleryListPage extends StatelessWidget with Scroll2TopPageMixin {
       behavior: HitTestBehavior.opaque,
       onTap: logic.backRoute,
       child: _buildDirectory(context, '/..', Icons.keyboard_return).marginAll(5),
-    );
+    ).tvFocusable(logic.backRoute);
   }
 
   Widget childDirectoryItemBuilder(BuildContext context, int index) {
@@ -153,7 +154,7 @@ class LocalGalleryListPage extends StatelessWidget with Scroll2TopPageMixin {
         logic.isAtRootPath ? childPath : p.relative(childPath, from: state.currentPath),
         Icons.folder_open,
       ).marginAll(5),
-    );
+    ).tvFocusable(() => logic.pushRoute(childPath));
   }
 
   Widget _buildDirectory(BuildContext context, String displayPath, IconData iconData) {
@@ -198,7 +199,7 @@ class LocalGalleryListPage extends StatelessWidget with Scroll2TopPageMixin {
             }
           },
         ),
-      ),
+      ).tvFocusable(() => logic.goToReadPage(gallery)),
     );
   }
 

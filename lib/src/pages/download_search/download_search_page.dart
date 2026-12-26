@@ -1,3 +1,4 @@
+import 'package:jhentai/src/widget/eh_remote_focusable.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jhentai/src/database/database.dart';
@@ -155,7 +156,7 @@ class DownloadSearchPage extends StatelessWidget {
                       _buildGalleryDownloadProgressIndicator(downloadProgress, context),
                     ],
                   ),
-                ),
+                ).tvFocusable(() => logic.goToGalleryReadPage(gallery)),
               ),
             ],
           );
@@ -395,7 +396,7 @@ class DownloadSearchPage extends StatelessWidget {
                       _buildArchiveDownloadProgressIndicator(archive, archiveDownloadInfo, context),
                     ],
                   ),
-                ),
+                ).tvFocusable(() => logic.goToArchiveReadPage(archive)),
               ),
             ],
           );

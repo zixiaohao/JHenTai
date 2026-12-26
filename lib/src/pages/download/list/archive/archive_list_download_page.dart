@@ -1,3 +1,4 @@
+import 'package:jhentai/src/widget/eh_remote_focusable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:get/get.dart';
@@ -186,7 +187,7 @@ class ArchiveListDownloadPage extends StatelessWidget with Scroll2TopPageMixin, 
           ],
         ),
       ),
-    );
+    ).tvFocusable(() => logic.toggleDisplayGroups(groupName));
   }
 
   Widget _itemBuilder(BuildContext context, ArchiveDownloadedData archive) {
@@ -197,7 +198,7 @@ class ArchiveListDownloadPage extends StatelessWidget with Scroll2TopPageMixin, 
         onSecondaryTapDown: (details) => logic.handleLongPressOrSecondaryTapItem(archive, context, position: details.globalPosition),
         onLongPressStart: (details) => logic.handleLongPressOrSecondaryTapItem(archive, context, position: details.globalPosition),
         child: _buildCard(context, archive).marginAll(5),
-      ),
+      ).tvFocusable(() => logic.handleTapItem(archive)),
     );
   }
 
