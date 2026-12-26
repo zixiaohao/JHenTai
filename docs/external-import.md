@@ -37,6 +37,8 @@ ComicInfo.xml 样例（E-Hentai 转出来的样本就是这样）：
 - 导入方式：外部 app 把整个目录放进阅读器能读到的位置（JHenTai：`extraGalleryScanPath` 里的目录，
   默认 `<visibleDir>/local_gallery`），或在清单里用 `folder` 字段指向该目录，由阅读器复制进去。
 - 不需要 `manifest.json`：一个带 `ComicInfo.xml` 的文件夹本身就是一部漫画。
+- **手机上的公共库目录**：`/sdcard/ComicLibrary/<漫画目录>/`。任何 app 往里放/改漫画，JHenTai 和 EhViewer
+  都直接读它（不复制）：JHenTai 把它加入「本地图库」扫描路径，EhViewer 侧边栏「本地库」列出这些目录。
 
 ## 2. 清单（manifest）格式（可选）
 

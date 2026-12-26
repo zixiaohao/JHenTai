@@ -11,6 +11,8 @@ import 'package:path/path.dart';
 import '../service/jh_service.dart';
 import '../utils/toast_util.dart';
 
+const String sharedLibraryPath = '/storage/emulated/0/ComicLibrary';
+
 DownloadSetting downloadSetting = DownloadSetting();
 
 class DownloadSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCircleBean {
@@ -100,7 +102,19 @@ class DownloadSetting with JHLifeCircleBeanWithConfigStorage implements JHLifeCi
     defaultDownloadPath = join(pathService.getVisibleDir().path, 'download');
     downloadPath = defaultDownloadPath.obs;
     defaultExtraGalleryScanPath = join(pathService.getVisibleDir().path, 'local_gallery');
-    extraGalleryScanPath = <String>[defaultExtraGalleryScanPath].obs;
+    // Shared library folder: /sdcard/ComicLibrary (ComicInfo.xml folders),
+    // see docs/external-import.md. Readable by other apps as well.
+    bool hasSharedLibrary = false;
+    try {
+      Directory(sharedLibraryPath).create(recursive: true);
+      hasSharedLibrary = Directory(sharedLibraryPath).existsSync();
+    } catch (e) {
+      log.info('shared comic library not accessible: $e');
+    }
+    extraGalleryScanPath = <String>[
+      defaultExtraGalleryScanPath,
+      if (hasSharedLibrary) sharedLibraryPath,
+    ].obs;
     singleImageSavePath = join(pathService.getVisibleDir().path, 'save').obs;
     tempDownloadPath = join(pathService.tempDir.path, EHConsts.appName).obs;
 
